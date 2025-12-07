@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Created Game Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="crt-overlay"></div>
+    <div class="scanline"></div>
+
+    <main id="app">
+        <!-- Catalog Screen -->
+        <section id="catalog-screen" class="screen active">
+            <h1 class="site-title">ARCADE ZONE</h1>
+            <p class="subtitle">SELECT A GAME</p>
+
+            <div class="game-grid">
+                <!-- Tic-Tac-Toe Card -->
+                <div class="game-card" data-game="tictactoe">
+                    <h2>TIC-TAC-TOE</h2>
+                    <div class="icon">X O</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('tictactoe', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('tictactoe', 'ai')">VS AI</button>
+                    </div>
+                </div>
+
+                <!-- Hangman Card -->
+                <div class="game-card" data-game="hangman">
+                    <h2>HANGMAN</h2>
+                    <div class="icon">_ _ _</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('hangman', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('hangman', 'ai')">VS AI</button>
+                    </div>
+                </div>
+
+                <!-- Snake Card -->
+                <div class="game-card" data-game="snake">
+                    <h2>SNAKE</h2>
+                    <div class="icon">~~~●</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('snake', 'single')">PLAY SOLO</button>
+                        <button class="btn" onclick="selectGameMode('snake', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('snake', 'ai')">VS AI</button>
+                    </div>
+                </div>
+
+                <!-- Pong Card -->
+                <div class="game-card" data-game="pong">
+                    <h2>PONG</h2>
+                    <div class="icon">| • |</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('pong', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('pong', 'ai')">VS AI</button>
+                    </div>
+                </div>
+
+                <!-- Connect-4 Card -->
+                <div class="game-card" data-game="connect4">
+                    <h2>CONNECT-4</h2>
+                    <div class="icon">OOOO</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('connect4', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('connect4', 'ai')">VS AI</button>
+                    </div>
+                </div>
+
+                <!-- 2048 Card -->
+                <div class="game-card" data-game="2048">
+                    <h2>2048</h2>
+                    <div class="icon">
+                        <div class="mini-2048-grid">
+                            <div class="mini-cell"></div>
+                            <div class="mini-cell">2</div>
+                            <div class="mini-cell">4</div>
+                            <div class="mini-cell">16</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('2048', 'single')">PLAY SOLO</button>
+                    </div>
+                </div>
+
+                <!-- Tetris Card -->
+                <div class="game-card" data-game="tetris">
+                    <h2>TETRIS</h2>
+                    <div class="icon">
+                        <div
+                            style="display: grid; grid-template-columns: repeat(3, 15px); gap: 2px; justify-content: center; align-content: center;">
+                            <!-- Top Row -->
+                            <div></div>
+                            <div style="width: 15px; height: 15px; background: #fff;"></div>
+                            <div style="width: 15px; height: 15px; background: #fff;"></div>
+                            <!-- Bottom Row -->
+                            <div style="width: 15px; height: 15px; background: #fff;"></div>
+                            <div style="width: 15px; height: 15px; background: #fff;"></div>
+                            <div></div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('tetris', 'single')">PLAY SOLO</button>
+                    </div>
+                </div>
+
+                <!-- Minesweeper Card -->
+                <div class="game-card" data-game="minesweeper">
+                    <h2>MINESWEEPER</h2>
+                    <div class="icon">ò |></div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('minesweeper', 'single')">PLAY SOLO</button>
+                    </div>
+                </div>
+
+                <!-- Rock Paper Scissors Card -->
+                <div class="game-card" data-game="rps">
+                    <h2>ROCK PAPER SCISSORS</h2>
+                    <div class="icon">@ [] 8&lt;</div>
+                    <div class="card-actions">
+                        <button class="btn" onclick="selectGameMode('rps', 'friend')">VS FRIEND</button>
+                        <button class="btn" onclick="selectGameMode('rps', 'ai')">VS AI</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Difficulty Selection Modal -->
+        <div id="difficulty-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>SELECT DIFFICULTY</h2>
+                <div class="difficulty-options">
+                    <button class="btn" onclick="confirmDifficulty('easy')">EASY</button>
+                    <button class="btn" onclick="confirmDifficulty('medium')">MEDIUM</button>
+                    <button class="btn" onclick="confirmDifficulty('hard')">HARD</button>
+                </div>
+                <button class="btn back-btn" onclick="closeDifficultyModal()">CANCEL</button>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <section id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <button class="btn back-btn" onclick="returnToCatalog()">← BACK</button>
+                <div class="header-center">
+                    <h2 id="current-game-title">GAME TITLE</h2>
+                    <div id="game-settings" class="game-settings">
+                        <div class="setting-group">
+                            <label>MODE:</label>
+                            <button class="btn-small" id="btn-mode-single" onclick="setGameMode('single')">SOLO</button>
+                            <button class="btn-small active" id="btn-mode-friend"
+                                onclick="setGameMode('friend')">FRIEND</button>
+                            <button class="btn-small" id="btn-mode-ai" onclick="setGameMode('ai')">AI</button>
+                        </div>
+                        <div class="setting-group" id="difficulty-group">
+                            <label>DIFF:</label>
+                            <button class="btn-small" id="btn-diff-easy" onclick="setDifficulty('easy')">EASY</button>
+                            <button class="btn-small active" id="btn-diff-medium"
+                                onclick="setDifficulty('medium')">MED</button>
+                            <button class="btn-small" id="btn-diff-hard" onclick="setDifficulty('hard')">HARD</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn restart-btn" onclick="restartGame()">RESET</button>
+            </div>
+
+            <div id="game-instructions" class="instructions">
+                <!-- Instructions injected via JS -->
+            </div>
+
+            <div id="game-area" class="game-area">
+                <!-- Game content injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/tictactoe.js"></script>
+    <script src="js/hangman.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/pong.js"></script>
+    <script src="js/connect4.js"></script>
+    <script src="js/2048.js"></script>
+    <script src="js/minesweeper.js"></script>
+    <script src="js/tetris.js"></script>
+    <script src="js/rockpaperscissors.js"></script>
+</body>
+
+</html>
